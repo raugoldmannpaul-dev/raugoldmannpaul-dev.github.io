@@ -1,0 +1,837 @@
+/* Aussehen der Seite.
+
+   Die Idee: Daten sind unterwegs wie Fahrzeuge. Deshalb Nachtblau wie eine Straße
+   im Dunkeln, gelbe Schilder und die Schrift National Park, die von Wegweisern kommt. */
+
+
+/* ---------- Schrift und Farben ---------- */
+
+@font-face {
+  font-family: "National Park";
+  src: url("schrift/nationalpark.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "National Park";
+  src: url("schrift/nationalpark_fett.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --nacht: #0f2027;
+  --asphalt: #1b343e;
+  --petrol: #2c5364;
+  --petrolhell: #8fb3c1;
+  --nebel: #b4c9d1;
+  --weiss: #f7fafb;
+  --gelb: #ffd21f;
+  --schwarz: #12181b;
+  --hell: #edf2f4;
+  --text: #16272e;
+  --textleise: #48606a;
+  --gut: #14724f;
+  --offen: #b0410e;
+  --rand: clamp(20px, 4vw, 56px);
+}
+
+
+/* ---------- Grundlagen ---------- */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; } /* sonst vergrößert das iPhone quer die Schrift */
+
+body {
+  margin: 0;
+  background: var(--nacht);
+  color: var(--text);
+  font: 400 1.125rem/1.55 "National Park", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rahmen {
+  width: min(1180px, 100% - 2 * var(--rand));
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); line-height: 1.04; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.8rem, 3.3vw, 2.75rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; border-radius: 4px; }
+.hell :focus-visible, .tafel :focus-visible { outline-color: var(--petrol); }
+.kontakt :focus-visible { outline-color: var(--schwarz); }
+
+section { padding-block: clamp(56px, 7.5vw, 100px); }
+.hell { background: var(--hell); }
+.hell + .hell { padding-top: 0; }
+.dunkel, .start { color: var(--weiss); }
+.zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; }
+.zusammen { white-space: nowrap; } /* hier darf keine Zeile umbrechen */
+
+
+/* ---------- Knöpfe und Schilder ---------- */
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gelb);
+  color: var(--schwarz);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s, background-color 0.15s;
+}
+.knopf:hover { background: #ffe060; }
+.knopf:active { transform: scale(0.97); }
+.knopf[aria-disabled="true"] { background: var(--petrol); color: var(--nebel); cursor: default; transform: none; }
+.knopf.leise { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--petrolhell); }
+.knopf.leise:hover { background: var(--asphalt); }
+.knopf.leise[aria-disabled="true"] { background: var(--petrol); box-shadow: none; color: var(--nebel); }
+.knopf.dunkler { min-height: 42px; padding: 0 20px; background: var(--petrol); color: var(--weiss); }
+.knopf.dunkler:hover { background: var(--nacht); }
+.knopf.dunkler[aria-disabled="true"] { background: var(--petrolhell); color: var(--nacht); }
+
+.ortsschild {
+  display: inline-block;
+  margin: 0;
+  padding: 11px 26px 12px;
+  border: 4px solid var(--gelb);
+  border-radius: 11px;
+  background: var(--gelb);
+  box-shadow: inset 0 0 0 3px var(--schwarz);
+  color: var(--schwarz);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.ortsschild i { display: block; margin-top: 2px; font-size: 1.1rem; font-weight: 400; }
+
+
+/* ---------- 1. Vorstellung ---------- */
+
+.start {
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 920px);
+  background: radial-gradient(70rem 40rem at 88% 22%, #24495a 0%, transparent 70%);
+}
+
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 14px;
+}
+.kopf a { display: inline-block; padding-block: 8px; text-decoration: none; }
+.kopf a:hover { text-decoration: underline; text-decoration-color: var(--gelb); text-decoration-thickness: 3px; }
+.kopf .name { margin-right: auto; font-weight: 700; }
+.kopf .sprache { padding: 6px 16px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--petrolhell); }
+.kopf .sprache:hover { background: var(--asphalt); text-decoration: none; }
+.kopf nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+.vorstellung {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: 8px 30px;
+}
+.vorstellung h1 { margin-bottom: 0.45em; }
+.vorstellung p { max-width: 37em; }
+.vorstellung h1 + p { color: var(--nebel); }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.5em; }
+
+.portraet { position: relative; justify-self: end; width: 100%; max-width: 312px; padding-bottom: 34px; }
+.portraet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.7;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 12px;
+}
+.portraet .ortsschild { position: absolute; left: -58px; bottom: -22px; }
+
+.eckdaten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 40px; margin-block: 0 28px; }
+.eckdaten dt { font-weight: 700; }
+.eckdaten dd { margin: 0; color: var(--nebel); }
+
+/* Die Straße unten im ersten Bild. Jeder Laster trägt eine Angabe aus einem Fall. */
+.fall { margin: 0; background: var(--asphalt); }
+.fall figcaption { padding-top: 14px; color: var(--nebel); }
+.fahrbahn {
+  overflow: hidden;
+  height: 124px;
+  background:
+    linear-gradient(var(--petrolhell) 0 0) 0 10px / 100% 3px no-repeat,
+    linear-gradient(var(--petrolhell) 0 0) 0 calc(100% - 10px) / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, var(--petrolhell) 0 34px, transparent 34px 78px) 0 38px / auto 3px no-repeat,
+    var(--asphalt);
+}
+.kolonne { display: flex; align-items: center; justify-content: space-between; gap: 72px; height: 100%; padding: 30px 35px 0 0; }
+.laster {
+  position: relative;
+  flex: none;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 3px;
+  background: var(--weiss);
+  color: var(--schwarz);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  line-height: 50px;
+}
+.laster::after { /* das Führerhaus */
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: calc(100% + 5px);
+  width: 30px;
+  height: 44px;
+  border-radius: 5px 10px 10px 5px;
+  background: linear-gradient(90deg, var(--petrolhell) 0 56%, var(--nacht) 56% 76%, var(--petrolhell) 76%);
+}
+.luecke { position: relative; flex: none; }
+.luecke::before { /* diese Lücke sieht man, bis der letzte Laster da ist */
+  content: attr(data-hinweis); /* der Text steht in index.html */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--gelb);
+  border-radius: 3px;
+  color: var(--gelb);
+}
+.nachzuegler { display: block; animation: einfahren 2s cubic-bezier(0.2, 0.65, 0.25, 1) 0.9s both; }
+@keyframes einfahren { from { transform: translateX(-60vw); } }
+
+
+/* ---------- 2. Was ich kann: drei Spuren ---------- */
+
+.spuren { overflow: hidden; padding-bottom: 0; background: var(--asphalt); color: var(--weiss); }
+.spurreihe { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; }
+.spurreihe::before { /* die Schilderbrücke, an der die drei Schilder hängen */
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: -50vw;
+  right: -50vw;
+  height: 8px;
+  background: var(--petrolhell);
+}
+.spur { padding: 0 34px clamp(56px, 7vw, 92px); }
+.spur:first-child { padding-left: 0; }
+.spur:last-child { padding-right: 0; }
+.spur + .spur { background: repeating-linear-gradient(var(--weiss) 0 38px, transparent 38px 76px) 0 62px / 5px 100% no-repeat; }
+.spur h3 {
+  position: relative;
+  padding: 11px 17px;
+  border: 3px solid var(--petrol);
+  border-radius: 9px;
+  background: var(--petrol);
+  box-shadow: inset 0 0 0 2px var(--weiss);
+  font-size: 1.6rem;
+}
+.spur ul { margin: 26px 0 0; padding: 0; list-style: none; }
+.spur li { margin-bottom: 18px; color: var(--nebel); }
+.spur b { display: block; color: var(--weiss); font-size: 1.1875rem; }
+
+
+/* ---------- 3. Projekt zum Ausprobieren ---------- */
+
+#projekt .zweispaltig { margin-top: 28px; color: var(--nebel); }
+#projekt .zweispaltig p { margin: 0; }
+
+.steuerung { display: flex; align-items: center; gap: 24px; margin-block: 40px 32px; }
+.steuerung .knopf { flex: none; min-width: 178px; }
+#meldung { margin: 0; max-width: 46em; min-height: 3.1em; display: flex; align-items: center; }
+
+.vorlagen { position: absolute; }
+.karte { display: block; width: 100%; height: auto; overflow: visible; scroll-margin: 16px; }
+.karte.hoch { display: none; max-width: 400px; margin-inline: auto; }
+
+.karte .rand { fill: none; stroke: var(--petrolhell); stroke-width: 45; }
+.karte .asphalt { fill: none; stroke: var(--asphalt); stroke-width: 39; }
+.karte .parkplatz { fill: var(--asphalt); }
+.karte .bucht { fill: none; stroke: var(--petrolhell); stroke-width: 3; }
+.karte .block { fill: none; stroke: var(--weiss); stroke-width: 4; stroke-dasharray: 13 10; }
+.karte .mast { stroke: var(--petrolhell); stroke-width: 4; }
+.karte .bruecke { fill: var(--gelb); }
+
+.schild text { font-size: 20px; font-weight: 700; text-anchor: middle; }
+.schild .zahl { font-size: 16px; font-weight: 400; font-feature-settings: "tnum"; }
+.schild.weiss rect { fill: var(--weiss); }
+.schild.weiss text, .schild.gelb text { fill: var(--schwarz); }
+.schild.grau rect { fill: #3b525c; }
+.schild.grau text, .schild.petrol text { fill: var(--weiss); }
+.schild.petrol rect { fill: var(--petrol); stroke: var(--weiss); stroke-width: 2; }
+.schild.petrol .feld { fill: var(--weiss); stroke: none; }
+.schild.petrol .parken { fill: var(--petrol); font-size: 34px; }
+.schild.gelb rect { fill: var(--gelb); }
+.schild.gelb .linie { fill: none; stroke: var(--schwarz); stroke-width: 3; }
+.schild.gelb text:not(.zahl) { font-size: 23px; }
+
+.pruefschild rect { transition: fill 0.12s; }
+.pruefschild[data-art="gut"] rect { fill: var(--gut); }
+.pruefschild[data-art="offen"] rect { fill: var(--offen); }
+.pruefschild[data-art="doppelt"] rect { fill: #536b75; }
+
+.fahrzeug { --aufbau: var(--weiss); --kabine: var(--petrolhell); }
+.fahrzeug[data-art="gut"] { --kabine: #4fcf9b; }
+.fahrzeug[data-art="offen"] { --aufbau: #ffc9a8; --kabine: #ff7d3f; }
+.fahrzeug[data-art="doppelt"] { --aufbau: #9db1b9; --kabine: #6d858f; }
+.aufbau { fill: var(--aufbau); }
+.kabine { fill: var(--kabine); }
+.scheibe { fill: var(--nacht); }
+
+/* Die weiße Tafel darunter */
+.tafel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+  overflow: hidden;
+  margin-top: 40px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+}
+.faelle { padding: 26px 28px 28px; }
+.auswertung { display: grid; align-content: start; gap: 38px 40px; padding: 26px 28px 28px; background: var(--hell); }
+.diagramm h3 { margin-bottom: 14px; }
+.hinweis { color: var(--textleise); font-size: 1rem; }
+
+#faelle { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1rem; font-feature-settings: "tnum"; }
+#faelle caption { padding-bottom: 10px; font-size: 1.25rem; font-weight: 700; text-align: left; }
+#faelle caption small { /* die Erklärung erscheint erst, wenn etwas gelb ist */
+  float: right;
+  visibility: hidden;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #ffe588;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+#faelle:has(mark) caption small { visibility: visible; }
+#faelle th { padding: 0 10px 8px 0; color: var(--textleise); font-size: 0.875rem; text-align: left; }
+#faelle td { height: 45px; padding: 4px 10px 4px 0; border-top: 1px solid #d8e2e6; }
+#faelle td[data-feld="schaden"], #faelle th.betrag { text-align: right; padding-right: 20px; }
+#faelle td[data-feld="ergebnis"] { padding-right: 0; font-weight: 700; }
+#faelle th:nth-child(1) { width: 7.4%; }
+#faelle th:nth-child(2) { width: 13.2%; }
+#faelle th:nth-child(3) { width: 11.6%; }
+#faelle th:nth-child(4) { width: 10.8%; }
+#faelle th:nth-child(5) { width: 7.6%; }
+#faelle th:nth-child(6) { width: 16.4%; }
+
+mark { margin: -2px -5px; padding: 2px 5px; border-radius: 4px; background: #ffe588; color: inherit; }
+#faelle .fehlt { color: var(--offen); font-weight: 700; }
+#faelle .fehlt:empty::after { content: "?"; }
+
+tr[data-art="gut"] [data-feld="ergebnis"] { color: var(--gut); }
+tr[data-art="offen"] [data-feld="ergebnis"] { color: var(--offen); }
+tr[data-art="doppelt"] td { color: var(--textleise); }
+#faelle tr[data-art="unterwegs"] [data-feld="ergebnis"] { color: var(--textleise); font-weight: 400; }
+tr[data-art="gut"] [data-feld="ergebnis"]::before { /* ein Haken aus zwei Strichen */
+  content: "";
+  display: inline-block;
+  width: 0.65em;
+  height: 0.32em;
+  margin: 0 0.5em 0.28em 0.1em;
+  border: solid;
+  border-width: 0 0 3px 3px;
+  transform: rotate(-45deg);
+}
+#faelle button {
+  position: relative;
+  min-height: 34px;
+  margin-left: 12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gelb);
+  color: var(--schwarz);
+  font: 700 0.9375rem "National Park", sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+#faelle button::after { content: ""; position: absolute; inset: -4px 0; } /* größere Fläche zum Treffen */
+#faelle button:hover { background: #ffe060; }
+#faelle button:active { transform: scale(0.96); }
+
+#eigener_fall {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px 10px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 3px solid var(--text);
+}
+#eigener_fall h3 { grid-column: 1 / -1; }
+#eigener_fall label { color: var(--textleise); font-size: 0.875rem; }
+#antwort { grid-column: 1 / -1; min-height: 3.1em; margin: 0; font-size: 1rem; }
+#eigener_fall input, #eigener_fall select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: 3px;
+  padding: 0 10px;
+  border: 2px solid var(--petrolhell);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: 400 1rem "National Park", sans-serif;
+}
+
+#monate { width: 100%; table-layout: fixed; border-spacing: 2px; font-size: 0.8125rem; font-feature-settings: "tnum"; }
+#monate th { padding: 0; color: var(--textleise); font-weight: 400; text-align: center; }
+#monate tr > :first-child { width: 40px; text-align: left; }
+#monate [data-monat] { height: 30px; padding: 0; border-radius: 3px; text-align: center; transition: background-color 0.4s; }
+[data-stufe="0"] { background: #fff; }
+[data-stufe="1"] { background: #c2d7de; }
+[data-stufe="2"] { background: #8bb0be; }
+[data-stufe="3"] { background: #3c6c80; color: #fff; }
+[data-stufe="4"] { background: #173c4b; color: #fff; }
+
+.balken { margin: 0; padding: 0; list-style: none; font-size: 1rem; font-feature-settings: "tnum"; }
+.balken li { display: grid; grid-template-columns: 50px minmax(0, 1fr) minmax(78px, max-content); align-items: center; }
+.balken li + li { margin-top: 10px; }
+.balken b { padding-left: 8px; text-align: right; }
+.balken i { /* --laenge kommt aus diagramme.js und liegt zwischen 0 und 1 */
+  height: 24px;
+  width: calc(var(--laenge) * 100%);
+  border-radius: 0 4px 4px 0;
+  background: var(--petrol);
+  transition: width 0.5s ease-out;
+}
+
+
+/* ---------- 4. Was dahinter steckt ---------- */
+
+.fallstudie { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 40px clamp(40px, 6vw, 88px); }
+
+.steckbrief { position: sticky; top: 32px; margin: 0; padding: 28px 28px 30px; border-radius: 12px; background: #fff; }
+.steckbrief dt { font-weight: 700; }
+.steckbrief dd { margin: 2px 0 18px; color: var(--textleise); }
+.steckbrief dd:last-child { margin-bottom: 0; }
+
+.bericht h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 26px; }
+.bericht * + h2 { margin-top: 64px; }
+.bericht > p { max-width: 40em; }
+.ergebnis { font-size: 1.375rem; line-height: 1.45; }
+
+.schritte {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+.schritte li { counter-increment: schritt; position: relative; }
+.schritte li::before {
+  content: counter(schritt);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border: 2px solid var(--gelb);
+  border-radius: 8px;
+  background: var(--gelb);
+  box-shadow: inset 0 0 0 2px var(--schwarz);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.schritte li:not(:last-child)::after { /* die gestrichelte Linie zum nächsten Schritt */
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 56px;
+  right: -16px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--petrolhell) 0 14px, transparent 14px 24px);
+}
+.schritte h3 { margin-bottom: 6px; }
+.schritte p { font-size: 1.0625rem; }
+
+.fragen { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; }
+.fragen h3 { margin-bottom: 8px; }
+
+.rueckblick { margin-top: 64px; }
+.rueckblick h2 { margin-bottom: 16px; }
+
+/* Der Zeitplan. Die ganze Breite sind 40 Stunden. */
+.zeitplan { margin: 24px 0 0; padding: 0; list-style: none; }
+.zeitplan li {
+  display: grid;
+  grid-template-columns: 20em 2.4em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 22px;
+  padding-block: 13px;
+  border-top: 1px solid #c9d7dc;
+}
+.zeitplan li:last-child { border-bottom: 1px solid #c9d7dc; }
+.zeitplan p { margin: 2px 0 0; color: var(--textleise); font-size: 1rem; line-height: 1.4; }
+.zeitplan h3, .zeitplan p { grid-column: 1; }
+.zeitplan b, .zeitplan i { grid-row: 1 / span 2; }
+.zeitplan b { grid-column: 2; text-align: right; white-space: nowrap; font-feature-settings: "tnum"; }
+.zeitplan i {
+  grid-column: 3;
+  height: 28px;
+  margin-left: calc(var(--ab) / 40 * 100%);
+  width: calc(var(--stunden) / 40 * 100%);
+  border-radius: 4px;
+  background: var(--petrol);
+}
+
+/* Zum Aufklappen, für Leute vom Fach */
+.technik { margin-top: 64px; border-radius: 12px; background: #fff; }
+.technik summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+.technik summary::-webkit-details-marker { display: none; }
+.technik summary::after { /* der Pfeil zeigt nach unten und dreht sich beim Aufklappen */
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: solid var(--petrol);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s;
+}
+.technik[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.technik summary:hover { background: #f7fafb; }
+
+.datenbank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px 48px; padding: 8px 28px 32px; }
+.datenbank h3 { margin-bottom: 12px; }
+.datenbank dl { margin: 0; }
+.datenbank dt { font-weight: 700; }
+.datenbank dd { margin: 0 0 14px; color: var(--textleise); }
+.datenbank pre {
+  margin: 0 0 1em;
+  padding: 22px 24px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--nacht);
+  color: var(--weiss);
+  font: 400 0.9375rem/1.65 Consolas, ui-monospace, monospace;
+}
+
+
+/* ---------- 5. Weitere Arbeiten ---------- */
+
+.arbeiten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 56px; margin-top: 36px; }
+.arbeiten h3 { margin-bottom: 10px; }
+
+
+/* ---------- 6. Mein Weg ---------- */
+
+.stationen {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.25fr;
+  gap: 56px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+.stationen::before { /* die Straße hinter den Schildern, bis zum Bildschirmrand */
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -50vw;
+  right: calc(-50vw + 50%);
+  height: 44px;
+  background:
+    repeating-linear-gradient(90deg, var(--weiss) 0 26px, transparent 26px 52px) 0 50% / auto 3px no-repeat,
+    var(--asphalt);
+}
+#weg { overflow: hidden; }
+.stationen .ortsschild {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 92px;
+  margin-bottom: 28px;
+}
+.ortsschild.frueher { border-color: #fff; background: #fff; }
+.stationen .zeit { margin: 6px 0 12px; color: var(--textleise); font-weight: 700; }
+
+
+/* ---------- 7. Kontakt und Fuß ---------- */
+
+.kontakt { padding-block: 28px; background: var(--gelb); color: var(--schwarz); }
+.kontakt .rahmen {
+  padding: clamp(36px, 5vw, 64px) clamp(20px, 6vw, 80px);
+  border: 6px solid var(--schwarz);
+  border-radius: 18px;
+}
+.kontakt a { display: inline-block; padding-block: 9px; }
+.kontakt .adresse { margin: 10px 0 24px; font-size: clamp(0.95rem, 4.9vw, 4.3rem); font-weight: 700; line-height: 1.15; }
+
+footer { padding-block: 30px; color: var(--nebel); font-size: 1rem; }
+footer p { max-width: 46em; margin-bottom: 0.6em; }
+footer a { display: inline-block; padding-block: 8px; }
+
+
+/* ---------- Niedrige Bildschirme: der Steckbrief passt nicht ganz hinein, also läuft er mit ---------- */
+
+@media (max-height: 600px) {
+  .steckbrief { position: static; }
+}
+
+
+/* ---------- Kleiner Laptop und Tablet quer ---------- */
+
+@media (max-width: 1239px) {
+  .portraet .ortsschild { left: -18px; }
+  .kolonne { gap: 56px; }
+  .laster { padding: 0 18px; font-size: 1.25rem; }
+
+  /* Die Karte wird kleiner, also muss die Schrift auf den Schildern größer sein */
+  .karte.quer .schild text:not(.parken) { font-size: 23px; }
+  .karte.quer .schild text.zahl { font-size: 19px; }
+  .karte.quer .schild.pruefschild text:not(.parken) { font-size: 20px; } /* hier stehen die langen Gründe */
+
+  /* Die Diagramme rücken unter die Tabelle */
+  .tafel { grid-template-columns: minmax(0, 1fr); }
+  .auswertung { grid-template-columns: 1.2fr 1fr 1fr; }
+  .hinweis { grid-column: 1 / -1; }
+
+  .fallstudie { grid-template-columns: minmax(0, 1fr); }
+  .steckbrief { position: static; display: grid; grid-template-columns: 8em 1fr; gap: 12px 16px; }
+  .steckbrief dd, .steckbrief dt { margin: 0; }
+}
+
+
+/* ---------- Tablet hoch ---------- */
+
+@media (max-width: 899px) {
+  .fahrbahn { height: 104px; background-position: 0 10px, 0 calc(100% - 10px), 0 27px; }
+  .kolonne { gap: 48px; padding: 26px 30px 0 0; }
+  .laster { height: 42px; padding: 0 15px; font-size: 1.1rem; line-height: 42px; }
+  .laster::after { width: 25px; height: 36px; }
+
+  .spur { padding-inline: 20px; }
+  .spur h3 { padding: 11px 15px; font-size: 1.35rem; }
+
+  /* Links Text und Knopf, rechts die hohe Karte, darunter die Tafel */
+  #projekt .rahmen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(44%, 340px);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 40px;
+  }
+  #projekt h2, #projekt noscript, .tafel { grid-column: 1 / -1; }
+  #projekt .zweispaltig { grid-template-columns: minmax(0, 1fr); }
+  .steuerung { flex-direction: column; align-items: flex-start; gap: 16px; margin-block: 28px 0; }
+  .karte.quer { display: none; }
+  .karte.hoch { display: block; grid-row: 2 / span 2; grid-column: 2; margin-top: 32px; }
+
+  /* Excel oder Word sieht man schon auf der Karte, die Spalte fällt weg */
+  #faelle { font-size: 0.9375rem; }
+  #faelle tr > :first-child { display: none; }
+  #faelle td { white-space: nowrap; }
+  #faelle td[data-feld="schaden"], #faelle th.betrag { padding-right: 14px; }
+  #faelle th:nth-child(2) { width: 15%; }
+  #faelle th:nth-child(3) { width: 12.5%; }
+  #faelle th:nth-child(4) { width: 11.8%; }
+  #faelle th:nth-child(5) { width: 8.2%; }
+  #faelle th:nth-child(6) { width: 17.5%; }
+  #faelle button { margin-left: 8px; padding: 0 10px; font-size: 0.875rem; }
+  #eigener_fall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .auswertung { grid-template-columns: 1fr 1fr; }
+  .diagramm:first-child { grid-column: 1 / -1; }
+
+  /* Die Nummer steht links neben dem Schritt */
+  .schritte { grid-template-columns: 1fr 1fr; }
+  .schritte li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; column-gap: 18px; }
+  .schritte li::before { grid-row: 1 / span 2; margin: 0; }
+  .schritte li:not(:last-child)::after { display: none; }
+
+  .arbeiten { column-gap: 32px; }
+
+  /* Die Straße läuft jetzt senkrecht an den Stationen vorbei */
+  .stationen { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-left: 60px; }
+  .stationen::before {
+    top: 20px;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 34px;
+    height: auto;
+    border-radius: 6px;
+    background:
+      repeating-linear-gradient(var(--weiss) 0 20px, transparent 20px 40px) 50% 0 / 3px auto no-repeat,
+      var(--asphalt);
+  }
+  .stationen .ortsschild { min-height: 0; margin: 0 0 16px -60px; }
+}
+
+
+/* ---------- Handy ---------- */
+
+@media (max-width: 739px) {
+  body { font-size: 1.0625rem; }
+  .zweispaltig, .eckdaten, .fragen, .arbeiten, .datenbank, .spurreihe { grid-template-columns: minmax(0, 1fr); }
+
+  /* Oben Name und Sprache, darunter die vier Links über die ganze Breite */
+  .kopf nav { order: 1; justify-content: space-between; gap: 0 10px; width: 100%; }
+  .kopf .sprache { padding-block: 7px; }
+
+  .vorstellung { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 12px 40px; }
+  .knopfreihe .knopf { flex: 1 1 240px; }
+  .portraet { justify-self: start; max-width: 440px; }
+  .portraet img { aspect-ratio: 1 / 1.1; }
+  .portraet .ortsschild { left: 16px; }
+  .eckdaten div { display: grid; grid-template-columns: 8.4em minmax(0, 1fr); }
+
+  /* Zwei Spuren mit je zwei Lastern, damit alle vier zu sehen sind */
+  .fahrbahn { height: 138px; background-position: 0 10px, 0 calc(100% - 10px), 0 50%; }
+  .kolonne {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: space-between;
+    gap: 0;
+    padding-block: 20px;
+  }
+  .laster { height: 38px; padding: 0 clamp(10px, 3.6vw, 15px); font-size: clamp(1rem, 5vw, 1.2rem); line-height: 38px; }
+  .laster::after { height: 32px; }
+
+  .spuren { padding-bottom: 56px; }
+  .spurreihe { margin-top: 32px; }
+  .spurreihe::before { display: none; }
+  .spur { padding: 0; }
+  .spur + .spur { margin-top: 30px; background: none; }
+  .spur h3 { width: fit-content; min-width: 10em; }
+
+  #projekt .rahmen { display: block; }
+  .steuerung { align-items: stretch; gap: 14px; }
+  .karte.hoch { margin-block: 28px 0; }
+  .faelle, .auswertung { padding: 22px 18px 24px; }
+
+  /* Jeder Fall steht in zwei kurzen Zeilen, die Überschriften genauso */
+  #faelle, #faelle thead, #faelle tbody, #faelle caption { display: block; font-size: 1rem; }
+  #faelle caption { font-size: 1.25rem; }
+  #faelle caption small { float: none; display: none; width: fit-content; margin-top: 6px; }
+  #faelle:has(mark) caption small { display: block; }
+  #faelle tr {
+    display: grid;
+    grid-template-columns: 1.1fr 0.85fr 1.3fr;
+    column-gap: 8px;
+    padding-block: 10px;
+    border-top: 1px solid #d8e2e6;
+  }
+  #faelle thead tr { padding-block: 0 8px; border: 0; }
+  #faelle tr > :nth-child(n) { width: auto; height: auto; padding: 2px 0; border: 0; }
+  #faelle tr > :nth-child(2) { order: 1; } /* Datum */
+  #faelle tr > :nth-child(4) { order: 2; } /* Fahrzeug */
+  #faelle tr > :nth-child(6) { order: 3; } /* Schaden */
+  #faelle tr > :nth-child(3) { order: 4; } /* Fahrer */
+  #faelle tr > :nth-child(5) { order: 5; } /* Schuld */
+  #faelle tr > :nth-child(7) { order: 6; text-align: right; } /* Ergebnis */
+  #faelle tr[data-art="offen"] [data-feld="ergebnis"] { white-space: normal; } /* mehrere Gründe dürfen umbrechen */
+  #faelle tr[data-art="gut"] [data-feld="ergebnis"]::before { margin-right: 0.3em; }
+  #faelle td:empty:not(.fehlt, [data-feld="ergebnis"])::before { /* ein leeres Kästchen statt einer Lücke */
+    content: "";
+    display: inline-block;
+    width: 4.6em;
+    height: 1.2em;
+    border: 2px dashed var(--petrolhell);
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+  #faelle tr[data-art="offen"] [data-feld="ergebnis"] { /* Grund links, Knopf rechts */
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    text-align: left;
+  }
+  #faelle button { min-height: 42px; margin: 0; padding: 0 18px; font-size: 0.9375rem; }
+  #eigener_fall { grid-template-columns: 1fr 1fr; }
+  .auswertung { grid-template-columns: minmax(0, 1fr); }
+
+  .steckbrief { display: block; padding: 22px 18px 24px; }
+  .steckbrief dd { margin: 2px 0 16px; }
+
+  .schritte { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .schritte li:not(:last-child)::after { /* die gestrichelte Linie führt jetzt nach unten */
+    display: block;
+    top: 54px;
+    bottom: -14px;
+    left: 20px;
+    right: auto;
+    width: 4px;
+    height: auto;
+    background: repeating-linear-gradient(var(--petrolhell) 0 10px, transparent 10px 18px);
+  }
+
+  /* Der helle Balken sind alle 40 Stunden, das dunkle Stück ist die Phase */
+  .zeitplan li { grid-template-columns: minmax(0, 1fr) auto; }
+  .zeitplan p, .zeitplan i { grid-column: 1 / -1; }
+  .zeitplan b { grid-row: 1; }
+  .zeitplan i {
+    grid-row: 3;
+    width: auto;
+    height: 14px;
+    margin: 10px 0 0;
+    background: linear-gradient(90deg,
+      #cddbe0 calc(var(--ab) / 40 * 100%),
+      var(--petrol) 0 calc((var(--ab) + var(--stunden)) / 40 * 100%),
+      #cddbe0 0);
+  }
+
+  .technik summary { padding: 20px 18px; }
+  .datenbank { padding: 4px 18px 24px; }
+  .datenbank pre { padding: 18px; font-size: 0.84rem; }
+}
+
+
+/* ---------- Wer wenig Bewegung möchte ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

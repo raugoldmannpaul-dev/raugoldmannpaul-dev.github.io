@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Die englische Seite. Aufbau, Aussehen und Programm sind dieselben wie bei index.html, nur die Texte sind übersetzt. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paul Rau-Goldmann, IT specialist in Luxembourg</title>
+  <meta name="description" content="Paul Rau-Goldmann, IT specialist for data and process analysis in Dudelange, Luxembourg. With a final project you can try out.">
+  <!-- Diese Angaben zeigen LinkedIn, WhatsApp und andere, wenn jemand den Link verschickt. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Paul Rau-Goldmann, IT specialist in Luxembourg">
+  <meta property="og:description" content="Paul Rau-Goldmann, IT specialist for data and process analysis in Dudelange, Luxembourg. With a final project you can try out.">
+  <meta property="og:url" content="https://raugoldmannpaul-dev.github.io/english.html">
+  <meta property="og:image" content="https://raugoldmannpaul-dev.github.io/bilder/paul.jpg">
+  <meta name="theme-color" content="#0f2027">
+  <!-- Suchmaschinen sollen die Seite nicht aufnehmen. Wer gefunden werden will, löscht die nächste Zeile. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="bilder/symbol.svg">
+  <link rel="stylesheet" href="stil.css">
+  <link rel="alternate" hreflang="de" href="index.html">
+
+  <!-- Die sechs Teile des Programms. Jede Datei hat eine Aufgabe. -->
+  <script src="texte.js" defer></script>
+  <script src="daten.js" defer></script>
+  <script src="pruefung.js" defer></script>
+  <script src="strasse.js" defer></script>
+  <script src="diagramme.js" defer></script>
+  <script src="seite.js" defer></script>
+</head>
+<body>
+
+<!-- 1. Vorstellung -->
+<div class="start" id="start">
+  <header class="kopf rahmen">
+    <a class="name" href="#start">Paul Rau-Goldmann</a>
+    <nav aria-label="Parts of this page">
+      <a href="#koennen">Skills</a>
+      <a href="#projekt">Project</a>
+      <a href="#weg">My route</a>
+      <a href="#kontakt">Contact</a>
+    </nav>
+    <a class="sprache" href="index.html" lang="de" hreflang="de">Deutsch</a>
+  </header>
+
+  <div class="vorstellung rahmen">
+    <div>
+      <h1>I clean up data and help the people who work with it.</h1>
+      <p>
+        I am Paul Rau-Goldmann, an IT specialist for data and process analysis. I trained for three
+        years in the IT department of a freight company near Freiburg in Germany. I finished in July
+        2026 as the best graduate in my occupation in the district of the Südlicher Oberrhein
+        Chamber of Industry and Commerce.
+      </p>
+      <p>
+        I now live in Dudelange and I am looking for a job in IT support, data analysis or process
+        management. I can start right away.
+      </p>
+      <p class="knopfreihe">
+        <a class="knopf" href="mailto:raugoldmannpaul@gmail.com">Send me an email</a>
+        <a class="knopf leise" href="#projekt">Try the project</a>
+      </p>
+    </div>
+    <div class="portraet">
+      <img src="bilder/paul.jpg" width="640" height="800" alt="Portrait of Paul Rau-Goldmann">
+      <p class="ortsschild">Dudelange <i lang="lb">Diddeleng</i></p>
+    </div>
+  </div>
+
+  <!-- Was in Luxemburg zuerst gefragt wird -->
+  <dl class="eckdaten rahmen">
+    <div><dt>Languages</dt><dd>German, English (B1), some Russian</dd></div>
+    <div><dt>Qualification</dt><dd>corresponds to the DAP informaticien qualifié</dd></div>
+    <div><dt>Work permit</dt><dd>not needed, I am an <span class="zusammen">EU citizen</span></dd></div>
+  </dl>
+
+  <!-- Ein Fall als Kolonne. Das Datum fehlt zuerst und fährt dann in die Lücke. -->
+  <figure class="fall">
+    <div class="fahrbahn" aria-hidden="true">
+      <div class="kolonne rahmen">
+        <div class="luecke" data-hinweis="Date missing"><span class="laster nachzuegler">11/03/2025</span></div>
+        <span class="laster">Driver 12</span>
+        <span class="laster">Truck 07</span>
+        <span class="laster">€1,480.50</span>
+      </div>
+    </div>
+    <figcaption class="rahmen">Date, driver, vehicle, damage. If one of them is missing, I ask.</figcaption>
+  </figure>
+</div>
+
+
+<main>
+
+  <!-- 2. Was ich kann, drei Spuren -->
+  <section class="spuren" id="koennen">
+    <div class="rahmen">
+      <h2>What I can do</h2>
+      <div class="spurreihe">
+        <div class="spur">
+          <h3>Data</h3>
+          <ul>
+            <li><b>Bring data together and clean it</b> Excel, VBA and Python, for the departments of the freight company</li>
+            <li><b>Build and query a database</b> SQLite and SQL, in my final project</li>
+            <li><b>Analyse and show</b> Charts that answer a question</li>
+            <li><b>Work with AI</b> Claude Code, for example for this website</li>
+          </ul>
+        </div>
+        <div class="spur">
+          <h3>Support</h3>
+          <ul>
+            <li><b>Help users</b> Ticket system, phone and in person, as a team of five for more than 200 employees</li>
+            <li><b>Set up workstations</b> Windows, email, phone system and printers</li>
+            <li><b>Users and permissions</b> Active Directory and USMT</li>
+            <li><b>Networks and servers</b> The basics from my training</li>
+          </ul>
+        </div>
+        <div class="spur">
+          <h3>Processes</h3>
+          <ul>
+            <li><b>Map processes</b> with the people who know them, and write the list of requirements</li>
+            <li><b>Compare solutions</b> Costs, benefits and the question of whether to buy or build</li>
+            <li><b>Write instructions</b> for users and for the IT team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 3. Das Abschlussprojekt zum Ausprobieren -->
+  <section class="dunkel" id="projekt">
+    <div class="rahmen">
+      <h2>My final project: one accident database from many files</h2>
+      <div class="zweispaltig">
+        <p>
+          When one of the company's vehicles had an accident, the report came in by email or phone.
+          After that it sat somewhere in Word, Excel, Outlook or Access. Anyone who wanted to know
+          what the accidents cost in a year had to collect everything by hand.
+        </p>
+        <p>
+          For my final exam I built a program that reads lists and reports, checks every case and
+          collects them in one database. This is a simplified version for you to try. All cases are
+          made up, with no real names or number plates.
+        </p>
+      </div>
+
+      <div class="steuerung">
+        <button class="knopf" id="start_knopf" type="button">Start the import</button>
+        <p id="meldung" aria-live="polite">The database already holds 28 older cases. Nine new ones have come in, and not all of them are in order.</p>
+      </div>
+      <noscript><p>Please turn on JavaScript to try this.</p></noscript>
+
+      <!-- Vorlagen für die drei Fahrzeuge, von oben gesehen. Sie fahren nach rechts. -->
+      <svg width="0" height="0" class="vorlagen" aria-hidden="true">
+        <defs>
+          <g id="LKW">
+            <rect class="aufbau" x="-22" y="-8" width="28" height="16" rx="1.5"/>
+            <rect class="kabine" x="8" y="-8" width="13" height="16" rx="3.5"/>
+            <rect class="scheibe" x="15.5" y="-6" width="2.5" height="12" rx="1"/>
+          </g>
+          <g id="Bus">
+            <rect class="aufbau" x="-21" y="-8" width="42" height="16" rx="4"/>
+            <rect class="kabine" x="-15" y="-5" width="22" height="10" rx="2"/>
+            <rect class="scheibe" x="14.5" y="-6" width="3" height="12" rx="1"/>
+          </g>
+          <g id="PKW">
+            <rect class="aufbau" x="-13" y="-7" width="26" height="14" rx="5"/>
+            <rect class="kabine" x="-8" y="-5" width="13" height="10" rx="2"/>
+            <rect class="scheibe" x="5.5" y="-5" width="2.5" height="10" rx="1"/>
+          </g>
+        </defs>
+      </svg>
+
+      <!-- Straßenkarte für breite Bildschirme -->
+      <svg class="karte quer" viewBox="0 0 1180 346" aria-hidden="true">
+        <defs>
+          <path id="quer_excel" d="M75 84 H190 C290 84 280 165 380 165 H480"/>
+          <path id="quer_word" d="M75 246 H190 C290 246 280 165 380 165 H480"/>
+          <path id="quer_speichern" d="M480 165 H1100"/>
+          <path id="quer_doppelt" d="M480 165 H570 C660 165 650 70 740 70 H830"/>
+          <path id="quer_ungeklaert" d="M480 165 H570 C660 165 650 262 740 262 H850"/>
+          <path id="quer_weiter" d="M850 262 H860 C930 262 915 165 985 165 H1100"/>
+          <g id="quer_netz">
+            <use href="#quer_excel"/><use href="#quer_word"/><use href="#quer_speichern"/>
+            <use href="#quer_doppelt"/><use href="#quer_ungeklaert"/><use href="#quer_weiter"/>
+          </g>
+        </defs>
+        <use class="rand" href="#quer_netz"/>
+        <use class="asphalt" href="#quer_netz"/>
+        <path class="parkplatz" d="M762 262 V335 a8 8 0 0 0 8 8 H884 a8 8 0 0 0 8 -8 V262"/>
+        <path class="bucht" d="M762 283 V335 a8 8 0 0 0 8 8 H884 a8 8 0 0 0 8 -8 V275 M796 273 H892 M796 295 H892 M796 317 H892"/>
+        <path class="block" d="M590 145 H649 M590 185 H649 M308 145 H367 M308 185 H367 M925 185 H984"/>
+
+        <g id="quer_verkehr"></g>
+
+        <g class="schild weiss"><rect x="0" y="50" width="150" height="68" rx="7"/>
+          <text x="75" y="80">Excel</text><text class="zahl" x="75" y="103" data-zahl="excel"></text></g>
+        <g class="schild weiss"><rect x="0" y="212" width="150" height="68" rx="7"/>
+          <text x="75" y="242">Word</text><text class="zahl" x="75" y="265" data-zahl="word"></text></g>
+
+        <path class="mast" d="M480 112 V142"/>
+        <rect class="bruecke" x="476" y="138" width="8" height="54" rx="2"/>
+        <g class="schild petrol pruefschild"><rect x="370" y="62" width="220" height="50" rx="7"/>
+          <text x="480" y="94"></text></g>
+
+        <g class="schild grau"><rect x="800" y="38" width="140" height="64" rx="7"/>
+          <text x="870" y="66">Duplicate</text><text class="zahl" x="870" y="88" data-zahl="doppelt"></text></g>
+        <g class="schild petrol"><rect x="916" y="275" width="168" height="64" rx="7"/>
+          <rect class="feld" x="926" y="285" width="36" height="44" rx="4"/><text class="parken" x="944" y="319">P</text>
+          <text x="1020" y="303">Unclear</text><text class="zahl" x="1020" y="325" data-zahl="ungeklaert"></text></g>
+        <g class="schild gelb"><rect x="1012" y="116" width="168" height="98" rx="8"/><rect class="linie" x="1018" y="122" width="156" height="86" rx="4"/>
+          <text x="1096" y="161">Database</text><text class="zahl" x="1096" y="187" data-zahl="datenbank"></text></g>
+      </svg>
+
+      <!-- Dieselbe Karte für schmale Bildschirme, von oben nach unten. Alles liegt gleich weit links und rechts der Mitte. -->
+      <svg class="karte hoch" viewBox="0 0 360 606" aria-hidden="true">
+        <defs>
+          <path id="hoch_excel" d="M90 30 V72 C90 134 180 122 180 180 V212"/>
+          <path id="hoch_word" d="M270 30 V72 C270 134 180 122 180 180 V212"/>
+          <path id="hoch_speichern" d="M180 212 V566"/>
+          <path id="hoch_doppelt" d="M180 212 V252 C180 296 103 286 103 328 V352"/>
+          <path id="hoch_ungeklaert" d="M180 212 V252 C180 296 257 286 257 328 V420"/>
+          <path id="hoch_weiter" d="M257 420 V442 C257 494 180 476 180 524 V566"/>
+          <g id="hoch_netz">
+            <use href="#hoch_excel"/><use href="#hoch_word"/><use href="#hoch_speichern"/>
+            <use href="#hoch_doppelt"/><use href="#hoch_ungeklaert"/><use href="#hoch_weiter"/>
+          </g>
+        </defs>
+        <use class="rand" href="#hoch_netz"/>
+        <use class="asphalt" href="#hoch_netz"/>
+        <path class="parkplatz" d="M257 370 H338 V444 a8 8 0 0 1 -8 8 H257 Z"/>
+        <path class="bucht" d="M338 370 V444 a8 8 0 0 1 -8 8 H278 M268 394 V452 M290 394 V452 M312 394 V452"/>
+        <path class="block" d="M160 132 V168 M200 132 V168 M160 267 V303 M200 267 V303 M200 490 V526"/>
+
+        <g id="hoch_verkehr"></g>
+
+        <g class="schild weiss"><rect x="30" y="4" width="120" height="54" rx="7"/>
+          <text x="90" y="28">Excel</text><text class="zahl" x="90" y="48" data-zahl="excel"></text></g>
+        <g class="schild weiss"><rect x="210" y="4" width="120" height="54" rx="7"/>
+          <text x="270" y="28">Word</text><text class="zahl" x="270" y="48" data-zahl="word"></text></g>
+
+        <rect class="bruecke" x="153" y="241" width="54" height="7" rx="2"/>
+        <g class="schild petrol pruefschild"><rect x="68" y="188" width="224" height="48" rx="7"/>
+          <text x="180" y="219"></text></g>
+
+        <g class="schild grau"><rect x="14" y="326" width="122" height="56" rx="7"/>
+          <text x="75" y="351">Duplicate</text><text class="zahl" x="75" y="371" data-zahl="doppelt"></text></g>
+        <g class="schild petrol"><rect x="224" y="326" width="122" height="56" rx="7"/>
+          <text x="285" y="351">Unclear</text><text class="zahl" x="285" y="371" data-zahl="ungeklaert"></text></g>
+        <g class="schild gelb"><rect x="94" y="528" width="172" height="74" rx="8"/><rect class="linie" x="100" y="534" width="160" height="62" rx="4"/>
+          <text x="180" y="563">Database</text><text class="zahl" x="180" y="585" data-zahl="datenbank"></text></g>
+      </svg>
+
+      <!-- Links die Fälle, rechts die Auswertung -->
+      <div class="tafel">
+        <div class="faelle">
+          <table id="faelle">
+            <caption>New cases <small>Yellow means: reformatted or filled in</small></caption>
+            <thead>
+              <tr>
+                <th>Source</th><th>Date</th><th>Driver</th><th>Vehicle</th><th>Fault</th>
+                <th class="betrag">Damage</th><th>Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <form id="eigener_fall">
+            <h3>Check a case of your own</h3>
+            <label>Date <input name="datum" value="31/02/2025" maxlength="10" autocomplete="off"></label>
+            <label>Driver <input name="fahrer" value="Driver 40" maxlength="10" autocomplete="off"></label>
+            <label>Vehicle <input name="fahrzeug" value="Car 09" maxlength="8" autocomplete="off"></label>
+            <label>Fault
+              <select name="schuld"><option>own</option><option>other</option><option value="">not known</option></select>
+            </label>
+            <label>Damage <input name="schaden" value="€250.00" maxlength="14" autocomplete="off"></label>
+            <button class="knopf dunkler" type="submit">Check</button>
+            <p id="antwort" aria-live="polite">31 February is there on purpose. Click “Check” and see what happens.</p>
+          </form>
+        </div>
+
+        <div class="auswertung">
+          <div class="diagramm">
+            <h3>Accidents per month</h3>
+            <table id="monate"></table>
+          </div>
+          <div class="diagramm">
+            <h3>Damage per year</h3>
+            <ul class="balken" id="jahre"></ul>
+          </div>
+          <div class="diagramm">
+            <h3>Average damage</h3>
+            <ul class="balken" id="arten"></ul>
+          </div>
+          <p class="hinweis">
+            Three of the seven charts in the program, here with invented figures. The others show
+            the trend over the years, the causes, the question of fault and the places.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 4. Was hinter dem Projekt steckt -->
+  <section class="hell">
+    <div class="rahmen fallstudie">
+      <dl class="steckbrief">
+        <dt>Background</dt>
+        <dd>Final exam at the IHK, the German Chamber of Industry and Commerce, summer 2026</dd>
+        <dt>Task</dt>
+        <dd>Bring accident data together, clean it and analyse it</dd>
+        <dt>Tools</dt>
+        <dd>Python with pandas and matplotlib, SQLite. The user interface in Tkinter was already there, I adapted it.</dd>
+        <dt>Handed over</dt>
+        <dd>Program, database, user manual and documentation for IT</dd>
+      </dl>
+
+      <div class="bericht">
+        <h2>What came out of it</h2>
+        <p class="ergebnis">
+          The department has accepted the program. With it, figures for training and for the
+          insurance company come from one database instead of many files.
+        </p>
+        <p>
+          After talking to the department I estimated that this saves 2.5 to 10 hours a month,
+          depending on the number of cases.
+        </p>
+
+        <h2>How the program works</h2>
+        <ol class="schritte">
+          <li>
+            <h3>Read</h3>
+            <p>Lists from Excel and reports from Word, several at a time if needed. It skips sheets with helper tables.</p>
+          </li>
+          <li>
+            <h3>Check</h3>
+            <p>Date, driver and vehicle must be there, and a damage amount must be a number. Every date gets the same format.</p>
+          </li>
+          <li>
+            <h3>Separate</h3>
+            <p>Complete cases go into the database. The others wait, with the reason noted, until someone deals with them.</p>
+          </li>
+          <li>
+            <h3>Show</h3>
+            <p>Seven charts for training and insurance questions, such as costs per year or common causes.</p>
+          </li>
+        </ol>
+
+        <h2>How I divided up the 40 hours</h2>
+        <p>The exam allows no more than 40 hours, and the documentation counts too.</p>
+        <!-- "ab" ist die Stunde, in der eine Phase beginnt. Daraus rechnet stil.css die Lage des Balkens aus. -->
+        <ol class="zeitplan">
+          <li>
+            <h3>Analysis</h3>
+            <p>Starting point, costs and benefits, requirements</p>
+            <b>4 h</b> <i style="--ab: 0; --stunden: 4"></i>
+          </li>
+          <li>
+            <h3>Preparation</h3>
+            <p>Specification, data model, test data</p>
+            <b>5 h</b> <i style="--ab: 4; --stunden: 5"></i>
+          </li>
+          <li>
+            <h3>Development</h3>
+            <p>Import, checks, database, charts</p>
+            <b>20 h</b> <i style="--ab: 9; --stunden: 20"></i>
+          </li>
+          <li>
+            <h3>Acceptance</h3>
+            <p>Code review, demonstration, installation</p>
+            <b>3 h</b> <i style="--ab: 29; --stunden: 3"></i>
+          </li>
+          <li>
+            <h3>Documentation</h3>
+            <p>Manual, description for IT, project report</p>
+            <b>8 h</b> <i style="--ab: 32; --stunden: 8"></i>
+          </li>
+        </ol>
+
+        <h2>What I had to decide</h2>
+        <div class="fragen">
+          <div>
+            <h3>Buy it or build it?</h3>
+            <p>
+              I compared fleet systems that were on the market. They could do far more than we
+              needed and were priced accordingly. The server and Python were already there, so I
+              built it myself.
+            </p>
+          </div>
+          <div>
+            <h3>What happens to faulty rows?</h3>
+            <p>
+              The program deletes nothing on its own, and it does not guess. If the date is missing,
+              it does not just fill in today's date. The case waits until someone has asked for the
+              missing details.
+            </p>
+          </div>
+          <div>
+            <h3>How do you recognise duplicates?</h3>
+            <p>
+              By date, driver and vehicle. In incomplete cases one of these is often missing. There
+              the program compares a fingerprint of the whole row instead, a SHA-256 hash.
+            </p>
+          </div>
+          <div>
+            <h3>Why no emails?</h3>
+            <p>
+              The program deliberately does not read emails or the old data from Access. Data
+              protection would have to be settled first.
+            </p>
+          </div>
+        </div>
+
+        <div class="fragen rueckblick">
+          <div>
+            <h2>How I tested it</h2>
+            <p>
+              With a clean file, with one full of gaps and with the same file twice in a row. I also
+              tested the database backup, and the finished program on a second computer without
+              Python. After that my trainer went through the code and I fixed the points that came
+              up.
+            </p>
+          </div>
+          <div>
+            <h2>What was difficult</h2>
+            <p>
+              The Word reports varied more than I had expected, and reading them took longer than
+              planned. The program can only partly analyse accidents by place, because the places
+              were not written in a consistent way.
+            </p>
+            <p>
+              It helped to ask the department early on what they wanted to see. That saved me some
+              rework on the charts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Für Leute vom Fach. Der Browser klappt das auf und zu, dafür braucht es kein JavaScript. -->
+        <details class="technik">
+          <summary>Technical details: tables, SQL and why SQLite</summary>
+          <div class="datenbank">
+            <div>
+              <h3>Five tables</h3>
+              <dl>
+                <dt>Accidents</dt>
+                <dd>23 fields, such as the date, what happened and the insurance details</dd>
+                <dt>Unclear cases</dt>
+                <dd>the original row, the reason and the fingerprint</dd>
+                <dt>Imports</dt>
+                <dd>when a file came in and how many cases stayed unclear</dd>
+                <dt>Vehicles</dt>
+                <dd>number plate and type</dd>
+                <dt>Drivers</dt>
+                <dd>name and staff number</dd>
+              </dl>
+            </div>
+            <div>
+              <h3>“Damage per year” as a query</h3>
+<pre><code>SELECT strftime('%Y', date) AS year,
+       COUNT(*) AS accidents,
+       SUM(damage) AS damage
+FROM accidents
+GROUP BY year
+ORDER BY year;</code></pre>
+              <p>
+                The names are shortened and translated here. The result is only right if every date
+                is written in the same way. That is why the check comes first.
+              </p>
+            </div>
+            <div>
+              <h3>Why SQLite?</h3>
+              <p>
+                Almost all cases have the same structure, which suits tables with fixed columns.
+                SQLite already comes with Python. For many users at the same time, PostgreSQL would
+                be the next step.
+              </p>
+            </div>
+            <div>
+              <h3>Why no foreign keys?</h3>
+              <p>
+                Drivers and vehicles have their own tables but are not firmly linked to the
+                accidents. Otherwise an import would stop as soon as a number plate is not in the
+                table yet.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 5. Weitere Arbeiten -->
+  <section class="hell" id="arbeiten">
+    <div class="rahmen">
+      <h2>What else I have done</h2>
+      <div class="arbeiten">
+        <article>
+          <h3>Moving to a new Active Directory</h3>
+          <p>
+            When the company switched to the new system, I transferred the user profiles with USMT.
+            This Microsoft tool copies a user's files and settings, so that nobody has to start from
+            scratch.
+          </p>
+        </article>
+        <article>
+          <h3>Tablets in the vehicles</h3>
+          <p>
+            I set up the tablets for the telematics system. I already knew vehicles from my year in
+            the car workshop.
+          </p>
+        </article>
+        <article>
+          <h3>Password manager and training</h3>
+          <p>
+            I supported the introduction of a password manager and helped with training sessions on
+            IT security.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 6. Mein Weg -->
+  <section class="hell" id="weg">
+    <div class="rahmen">
+      <h2>My route</h2>
+      <ol class="stationen">
+        <li>
+          <p class="ortsschild frueher">Chemnitz</p>
+          <h3>One year in a car workshop</h3>
+          <p class="zeit">2022 to 2023</p>
+          <p>The first year of an apprenticeship in a car workshop, then the change to IT.</p>
+        </li>
+        <li>
+          <p class="ortsschild frueher">Freiburg</p>
+          <h3>Training as an IT specialist for data and process analysis</h3>
+          <p class="zeit">2023 to 2026</p>
+          <p>
+            Final result: 81 out of 100 points, grade “good”. This made me the best graduate of 2026
+            in this occupation in the district of the IHK Südlicher Oberrhein. Alongside the
+            training I earned the Fachhochschulreife, which allows me to study at a university of
+            applied sciences in Germany.
+          </p>
+        </li>
+        <li>
+          <p class="ortsschild">Dudelange <i lang="lb">Diddeleng</i></p>
+          <h3>Move to Luxembourg</h3>
+          <p class="zeit">December 2026</p>
+          <p>
+            According to the Luxembourg Ministry of Education, my training corresponds to the DAP
+            informaticien qualifié and the Fachhochschulreife to the Diplôme de technicien.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- 7. Kontakt -->
+  <section class="kontakt" id="kontakt">
+    <div class="rahmen">
+      <h2>Write to me</h2>
+      <p class="adresse"><a href="mailto:raugoldmannpaul@gmail.com">raugoldmannpaul@gmail.com</a></p>
+      <div class="zweispaltig">
+        <div>
+          <p>
+            We can talk in person or by video, in German or English. I am happy to send you my CV
+            and certificates.
+          </p>
+          <p><a href="https://www.linkedin.com/in/paul-rau-goldmann-6a1675360">My LinkedIn profile</a></p>
+        </div>
+        <p>
+          German is my first language, my English is at level B1 and I know some basic Russian. I
+          want to learn French here. As an <span class="zusammen">EU citizen</span> I do not need a work permit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="rahmen">
+    <p>
+      This page sets no cookies and loads nothing from other servers. It is hosted on GitHub Pages.
+      When you open it, GitHub stores your IP address for security reasons.
+    </p>
+    <p><a href="index.html" lang="de" hreflang="de">Diese Seite auf Deutsch</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
