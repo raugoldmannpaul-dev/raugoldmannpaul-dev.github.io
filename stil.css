@@ -37,7 +37,7 @@
 }
 
 
-/* ---------- Grundlagen ---------- */
+/* ---------- Grundeinstellungen ---------- */
 
 * { box-sizing: border-box; }
 
@@ -180,8 +180,70 @@ section { padding-block: clamp(56px, 7.5vw, 100px); }
 .eckdaten dt { font-weight: 700; }
 .eckdaten dd { margin: 0; color: var(--nebel); }
 
-/* Die Straße unten im ersten Bild. Jeder Laster trägt eine Angabe aus einem Fall. */
-.fall { margin: 0; background: var(--asphalt); }
+
+/* ---------- 2. Kenntnisse: vier Spuren und die Grundlagen ---------- */
+
+.spuren { overflow: hidden; padding-bottom: 0; background: var(--asphalt); color: var(--weiss); }
+.spuren h2 + p { margin-top: 14px; color: var(--nebel); }
+.spurreihe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 52px; margin-top: 40px; }
+.spur { position: relative; padding-bottom: clamp(48px, 6vw, 76px); }
+.spur::before { /* die Schilderbrücke, an der die Schilder hängen */
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: -100vw;
+  right: -100vw;
+  height: 8px;
+  background: var(--petrolhell);
+}
+.spur + .spur::after { /* der gestrichelte Strich links neben der Spur */
+  content: "";
+  position: absolute;
+  top: 62px;
+  bottom: 0;
+  left: -28px;
+  width: 5px;
+  background: repeating-linear-gradient(var(--weiss) 0 38px, transparent 38px 76px);
+}
+.spur h3 {
+  position: relative;
+  z-index: 1; /* vor der Schilderbrücke */
+  padding: 11px 17px;
+  border: 3px solid var(--petrol);
+  border-radius: 9px;
+  background: var(--petrol);
+  box-shadow: inset 0 0 0 2px var(--weiss);
+  font-size: 1.5rem;
+}
+.spur ul { margin: 26px 0 0; padding: 0; list-style: none; }
+.spur li { margin-bottom: 18px; color: var(--nebel); }
+.spur li:last-child { margin-bottom: 0; }
+.spur b { display: block; color: var(--weiss); font-size: 1.1875rem; }
+
+.grundlagen { padding-block: clamp(44px, 5vw, 64px); background: var(--nacht); }
+.grundlagen .rahmen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 32px 64px; }
+.grundlagen h3 { margin-bottom: 14px; font-size: 1.5rem; }
+.grundlagen p, .grundlagen dd { color: var(--nebel); }
+.grundlagen dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 36px; margin: 0; }
+.grundlagen dt { font-weight: 700; line-height: 1.3; }
+.grundlagen dd { margin: 4px 0 0; font-size: 1.0625rem; line-height: 1.45; }
+
+
+/* ---------- 3. Beispiele aus dem Ausbildungsbetrieb ---------- */
+
+.arbeiten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; margin-top: 36px; }
+.arbeiten h3 { margin-bottom: 10px; }
+
+
+/* ---------- 4. Abschlussprojekt: ein Fall und die Vorführung ---------- */
+
+#projekt .zweispaltig, #projekt .einleitung { color: var(--nebel); }
+#projekt .zweispaltig { margin-top: 28px; }
+#projekt .zweispaltig h3, #projekt .einleitung h3 { margin-bottom: 8px; color: var(--weiss); }
+.einleitung p { max-width: 46em; }
+
+/* Die Straße quer über die Seite. Jeder Laster trägt eine Angabe aus einem Fall. */
+.fall { margin: 52px 0; }
 .fall figcaption { padding-top: 14px; color: var(--nebel); }
 .fahrbahn {
   overflow: hidden;
@@ -227,47 +289,10 @@ section { padding-block: clamp(56px, 7.5vw, 100px); }
   border-radius: 3px;
   color: var(--gelb);
 }
-.nachzuegler { display: block; animation: einfahren 2s cubic-bezier(0.2, 0.65, 0.25, 1) 0.9s both; }
-@keyframes einfahren { from { transform: translateX(-60vw); } }
+.nachzuegler { display: block; transition: transform 2s cubic-bezier(0.2, 0.65, 0.25, 1) 0.6s; }
+.wartet .nachzuegler { transform: translateX(-60vw); transition: none; } /* seite.js nimmt "wartet" weg, sobald die Straße zu sehen ist */
 
-
-/* ---------- 2. Was ich kann: drei Spuren ---------- */
-
-.spuren { overflow: hidden; padding-bottom: 0; background: var(--asphalt); color: var(--weiss); }
-.spurreihe { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; }
-.spurreihe::before { /* die Schilderbrücke, an der die drei Schilder hängen */
-  content: "";
-  position: absolute;
-  top: 26px;
-  left: -50vw;
-  right: -50vw;
-  height: 8px;
-  background: var(--petrolhell);
-}
-.spur { padding: 0 34px clamp(56px, 7vw, 92px); }
-.spur:first-child { padding-left: 0; }
-.spur:last-child { padding-right: 0; }
-.spur + .spur { background: repeating-linear-gradient(var(--weiss) 0 38px, transparent 38px 76px) 0 62px / 5px 100% no-repeat; }
-.spur h3 {
-  position: relative;
-  padding: 11px 17px;
-  border: 3px solid var(--petrol);
-  border-radius: 9px;
-  background: var(--petrol);
-  box-shadow: inset 0 0 0 2px var(--weiss);
-  font-size: 1.6rem;
-}
-.spur ul { margin: 26px 0 0; padding: 0; list-style: none; }
-.spur li { margin-bottom: 18px; color: var(--nebel); }
-.spur b { display: block; color: var(--weiss); font-size: 1.1875rem; }
-
-
-/* ---------- 3. Projekt zum Ausprobieren ---------- */
-
-#projekt .zweispaltig { margin-top: 28px; color: var(--nebel); }
-#projekt .zweispaltig p { margin: 0; }
-
-.steuerung { display: flex; align-items: center; gap: 24px; margin-block: 40px 32px; }
+.steuerung { display: flex; align-items: center; gap: 24px; margin-block: 28px 32px; }
 .steuerung .knopf { flex: none; min-width: 178px; }
 #meldung { margin: 0; max-width: 46em; min-height: 3.1em; display: flex; align-items: center; }
 
@@ -431,7 +456,7 @@ tr[data-art="gut"] [data-feld="ergebnis"]::before { /* ein Haken aus zwei Strich
 }
 
 
-/* ---------- 4. Was dahinter steckt ---------- */
+/* ---------- 5. Das Projekt im Einzelnen ---------- */
 
 .fallstudie { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 40px clamp(40px, 6vw, 88px); }
 
@@ -556,13 +581,7 @@ tr[data-art="gut"] [data-feld="ergebnis"]::before { /* ein Haken aus zwei Strich
 }
 
 
-/* ---------- 5. Weitere Arbeiten ---------- */
-
-.arbeiten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 56px; margin-top: 36px; }
-.arbeiten h3 { margin-bottom: 10px; }
-
-
-/* ---------- 6. Mein Weg ---------- */
+/* ---------- 6. Werdegang ---------- */
 
 .stationen {
   display: grid;
@@ -605,6 +624,7 @@ tr[data-art="gut"] [data-feld="ergebnis"]::before { /* ein Haken aus zwei Strich
   border: 6px solid var(--schwarz);
   border-radius: 18px;
 }
+.kontakt h3 { margin-bottom: 6px; }
 .kontakt a { display: inline-block; padding-block: 9px; }
 .kontakt .adresse { margin: 10px 0 24px; font-size: clamp(0.95rem, 4.9vw, 4.3rem); font-weight: 700; line-height: 1.15; }
 
@@ -626,6 +646,11 @@ footer a { display: inline-block; padding-block: 8px; }
   .portraet .ortsschild { left: -18px; }
   .kolonne { gap: 56px; }
   .laster { padding: 0 18px; font-size: 1.25rem; }
+
+  /* Je zwei Spuren nebeneinander. Links von der ersten und dritten ist kein Strich. */
+  .spurreihe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spur:nth-child(odd)::after { display: none; }
+  .grundlagen .rahmen { grid-template-columns: minmax(0, 1fr); }
 
   /* Die Karte wird kleiner, also muss die Schrift auf den Schildern größer sein */
   .karte.quer .schild text:not(.parken) { font-size: 23px; }
@@ -651,21 +676,17 @@ footer a { display: inline-block; padding-block: 8px; }
   .laster { height: 42px; padding: 0 15px; font-size: 1.1rem; line-height: 42px; }
   .laster::after { width: 25px; height: 36px; }
 
-  .spur { padding-inline: 20px; }
-  .spur h3 { padding: 11px 15px; font-size: 1.35rem; }
-
   /* Links Text und Knopf, rechts die hohe Karte, darunter die Tafel */
-  #projekt .rahmen {
+  .vorfuehrung {
     display: grid;
     grid-template-columns: minmax(0, 1fr) min(44%, 340px);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
     column-gap: 40px;
   }
-  #projekt h2, #projekt noscript, .tafel { grid-column: 1 / -1; }
-  #projekt .zweispaltig { grid-template-columns: minmax(0, 1fr); }
-  .steuerung { flex-direction: column; align-items: flex-start; gap: 16px; margin-block: 28px 0; }
+  .vorfuehrung noscript, .tafel { grid-column: 1 / -1; }
+  .steuerung { flex-direction: column; align-items: flex-start; gap: 16px; margin-block: 24px 0; }
   .karte.quer { display: none; }
-  .karte.hoch { display: block; grid-row: 2 / span 2; grid-column: 2; margin-top: 32px; }
+  .karte.hoch { display: block; grid-row: 1 / span 2; grid-column: 2; }
 
   /* Excel oder Word sieht man schon auf der Karte, die Spalte fällt weg */
   #faelle { font-size: 0.9375rem; }
@@ -689,7 +710,7 @@ footer a { display: inline-block; padding-block: 8px; }
   .schritte li::before { grid-row: 1 / span 2; margin: 0; }
   .schritte li:not(:last-child)::after { display: none; }
 
-  .arbeiten { column-gap: 32px; }
+  .arbeiten { grid-template-columns: 1fr 1fr; column-gap: 40px; }
 
   /* Die Straße läuft jetzt senkrecht an den Stationen vorbei */
   .stationen { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-left: 60px; }
@@ -713,7 +734,7 @@ footer a { display: inline-block; padding-block: 8px; }
 
 @media (max-width: 739px) {
   body { font-size: 1.0625rem; }
-  .zweispaltig, .eckdaten, .fragen, .arbeiten, .datenbank, .spurreihe { grid-template-columns: minmax(0, 1fr); }
+  .zweispaltig, .eckdaten, .fragen, .arbeiten, .datenbank, .spurreihe, .grundlagen dl { grid-template-columns: minmax(0, 1fr); }
 
   /* Oben Name und Sprache, darunter die vier Links über die ganze Breite */
   .kopf nav { order: 1; justify-content: space-between; gap: 0 10px; width: 100%; }
@@ -738,14 +759,14 @@ footer a { display: inline-block; padding-block: 8px; }
   .laster { height: 38px; padding: 0 clamp(10px, 3.6vw, 15px); font-size: clamp(1rem, 5vw, 1.2rem); line-height: 38px; }
   .laster::after { height: 32px; }
 
-  .spuren { padding-bottom: 56px; }
-  .spurreihe { margin-top: 32px; }
-  .spurreihe::before { display: none; }
+  .spurreihe { row-gap: 34px; margin-top: 32px; padding-bottom: 48px; }
   .spur { padding: 0; }
-  .spur + .spur { margin-top: 30px; background: none; }
+  .spur::before, .spur:nth-child(n)::after { display: none; }
   .spur h3 { width: fit-content; min-width: 10em; }
+  .grundlagen dl { gap: 16px; }
+  .arbeiten { gap: 28px; }
 
-  #projekt .rahmen { display: block; }
+  .vorfuehrung { display: block; }
   .steuerung { align-items: stretch; gap: 14px; }
   .karte.hoch { margin-block: 28px 0; }
   .faelle, .auswertung { padding: 22px 18px 24px; }
@@ -833,5 +854,6 @@ footer a { display: inline-block; padding-block: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
+  * { transition: none !important; }
+  .wartet .nachzuegler { transform: none; }
 }

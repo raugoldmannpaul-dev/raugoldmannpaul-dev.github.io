@@ -323,7 +323,24 @@ function ziehUm() {
 }
 
 
-/* ---------- Los geht es ---------- */
+/* ---------- Die Laster mit den Angaben eines Falls ---------- */
+
+// Der Laster mit dem Datum fährt erst in die Lücke, wenn die Straße auf dem Bildschirm zu sehen ist.
+// Bis dahin trägt die Kolonne die Klasse "wartet". Damit schiebt stil.css den Laster aus dem Bild.
+const kolonne = document.querySelector(".kolonne");
+if ("IntersectionObserver" in window) { // sehr alte Browser kennen ihn nicht, dort steht der Laster gleich in der Lücke
+  kolonne.classList.add("wartet");
+  const beobachter = new IntersectionObserver(function (meldungen) {
+    const zuSehen = meldungen.some(function (eine) { return eine.isIntersecting; });
+    if (!zuSehen) return;
+    kolonne.classList.remove("wartet");
+    beobachter.disconnect(); // einmal genügt
+  }, { threshold: 0.6 }); // es zählt, sobald 60 Prozent der Straße im Bild sind
+  beobachter.observe(kolonne);
+}
+
+
+/* ---------- Start ---------- */
 
 stelleZurueck();
 startKnopf.addEventListener("click", importiere);

@@ -38,16 +38,16 @@ const TEXTE = {
     schadenUnklar: "Schaden unklar",
 
     // Meldungen neben dem großen Knopf
-    importLaeuft: "Die Fälle fahren zur Prüfung.",
-    bilanz: "Gespeichert: {gespeichert}, doppelt: {doppelt}, ungeklärt: {offen}. Klicken Sie in der Tabelle auf „Nachfragen“.",
-    allesGeklaert: "Alle Fälle aus dem Eingang sind geklärt. Der Schaden für 2025 steht jetzt vollständig im Diagramm.",
-    nochEinmal: "Noch einmal",
+    importLaeuft: "Die Fälle werden geprüft.",
+    bilanz: "Gespeichert: {gespeichert}, doppelt: {doppelt}, ungeklärt: {offen}. Wählen Sie in der Tabelle „Nachfragen“, um die fehlenden Angaben zu ergänzen.",
+    allesGeklaert: "Alle Fälle aus dem Eingang sind geklärt. Das Diagramm zeigt nun den gesamten Schaden für 2025.",
+    nochEinmal: "Erneut starten",
 
     // Antworten auf den eigenen Fall
-    eigenerFaehrt: "Ihr Fall fährt zur Prüfung.",
-    eigenerGespeichert: "Ihr Fall ist gespeichert und zählt in der Auswertung mit.",
-    eigenerDoppelt: "Diesen Fall gibt es schon, mit demselben Datum, Fahrer und Fahrzeug.",
-    eigenerWartet: "Ihr Fall wartet auf dem Parkplatz. Grund: {grund}. Ändern Sie ihn und prüfen Sie noch einmal."
+    eigenerFaehrt: "Ihr Fall wird geprüft.",
+    eigenerGespeichert: "Ihr Fall wurde gespeichert und ist in der Auswertung enthalten.",
+    eigenerDoppelt: "Ein Fall mit demselben Datum, Fahrer und Fahrzeug ist bereits vorhanden.",
+    eigenerWartet: "Ihr Fall wurde nicht gespeichert und wartet auf dem Parkplatz. Grund: {grund}. Bitte korrigieren Sie die Angaben und prüfen Sie den Fall erneut."
   },
 
   en: {
@@ -60,17 +60,17 @@ const TEXTE = {
     mehrereFaelle: "{zahl} cases",
 
     pruefung: "Check",
-    inOrdnung: "All good",
+    inOrdnung: "Passed",
     doppeltSchild: "Duplicate",
 
-    unterwegs: "on the road",
+    unterwegs: "in transit",
     gespeichert: "saved",
     doppelt: "duplicate",
-    nachfragen: "Ask",
+    nachfragen: "Request",
     vonIhnen: "You",
 
     datumFehlt: "Date missing",
-    datumUngueltig: "Date invalid",
+    datumUngueltig: "Invalid date",
     datumZukunft: "Date in the future",
     fahrerFehlt: "Driver missing",
     fahrzeugFehlt: "Vehicle missing",
@@ -78,15 +78,15 @@ const TEXTE = {
     schadenFehlt: "Damage missing",
     schadenUnklar: "Damage unclear",
 
-    importLaeuft: "The cases are on their way to the check.",
-    bilanz: "Saved: {gespeichert}, duplicate: {doppelt}, unclear: {offen}. Click “Ask” in the table.",
-    allesGeklaert: "All the new cases are sorted out. The chart now shows the full damage for 2025.",
-    nochEinmal: "Run it again",
+    importLaeuft: "The cases are being checked.",
+    bilanz: "Saved: {gespeichert}, duplicates: {doppelt}, pending: {offen}. Select “Request” in the table to add the missing details.",
+    allesGeklaert: "All new cases have been resolved. The chart now shows the total damage for 2025.",
+    nochEinmal: "Start again",
 
-    eigenerFaehrt: "Your case is on its way to the check.",
-    eigenerGespeichert: "Your case is saved and now counts in the charts.",
-    eigenerDoppelt: "This case is already there, with the same date, driver and vehicle.",
-    eigenerWartet: "Your case is waiting in the car park. Reason: {grund}. Change it and check it again."
+    eigenerFaehrt: "Your case is being checked.",
+    eigenerGespeichert: "Your case has been saved and is included in the charts.",
+    eigenerDoppelt: "A case with the same date, driver and vehicle already exists.",
+    eigenerWartet: "Your case has not been saved and is waiting in the car park. Reason: {grund}. Please correct the details and check the case again."
   }
 };
 
